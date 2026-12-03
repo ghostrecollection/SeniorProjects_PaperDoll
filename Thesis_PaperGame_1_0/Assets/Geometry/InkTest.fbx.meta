@@ -7,13 +7,33 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: InkBase_Material
+      name: Main_InkBase_Material
     second: {fileID: 2100000, guid: f95c37955e46fba43a4f889504d9e379, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: InkSpread_Material
+      name: Main_InkSpread_Material
     second: {fileID: 2100000, guid: 688a3cb55d062d54f9ea6b8a7dd8ae1d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Medium_InkBase_Material
+    second: {fileID: 2100000, guid: f95c37955e46fba43a4f889504d9e379, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Medium_InkSpread_Material
+    second: {fileID: 2100000, guid: 7b10a3f31ebf9494daf90606fe2c0e22, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Small_InkBase_Material
+    second: {fileID: 2100000, guid: f95c37955e46fba43a4f889504d9e379, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Small_InkSpread_Material
+    second: {fileID: 2100000, guid: 3e20a5202e52b3e4fafb6b71adfb9c1e, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
