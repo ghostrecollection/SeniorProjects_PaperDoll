@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 45a747365e7aaad45bdc65880ceaf76e
+guid: e3215043f7c5b404bb488d15f9fefd78
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
@@ -7,8 +7,33 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: StartingPoint_Structure_01_Grass_Material
-    second: {fileID: 2100000, guid: 60b7e35239ddfde49abbd0bc61056eee, type: 2}
+      name: Main_InkBase_Material
+    second: {fileID: 2100000, guid: f95c37955e46fba43a4f889504d9e379, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Main_InkSpread_Material
+    second: {fileID: 2100000, guid: 688a3cb55d062d54f9ea6b8a7dd8ae1d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Medium_InkBase_Material
+    second: {fileID: 2100000, guid: f95c37955e46fba43a4f889504d9e379, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Medium_InkSpread_Material
+    second: {fileID: 2100000, guid: 7b10a3f31ebf9494daf90606fe2c0e22, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Small_InkBase_Material
+    second: {fileID: 2100000, guid: f95c37955e46fba43a4f889504d9e379, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Small_InkSpread_Material
+    second: {fileID: 2100000, guid: 3e20a5202e52b3e4fafb6b71adfb9c1e, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -39,13 +64,13 @@ ModelImporter:
     isReadable: 0
   meshes:
     lODScreenPercentages: []
-    globalScale: 90
+    globalScale: 100
     meshCompression: 0
     addColliders: 0
     useSRGBMaterialColor: 1
     sortHierarchyByName: 1
     preBakeConvexCollisionMesh: 0
-    preBakeTriangleCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 1
     importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1
@@ -102,7 +127,7 @@ ModelImporter:
     armStretch: 0.05
     legStretch: 0.05
     feetSpacing: 0
-    globalScale: 90
+    globalScale: 100
     rootMotionBoneName: 
     hasTranslationDoF: 0
     hasExtraRoot: 0

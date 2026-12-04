@@ -25,7 +25,7 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
 
     [Header("Ink Components:")]
     [Space(10)]
-    [SerializeField] Material inkMat;
+    [SerializeField] GameObject[] inkComponents;
 
     [Header("Cameras:")]
     [Space(10)]
@@ -58,7 +58,7 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
     {
         // Renderer.
         Renderer renderer = GetComponent<Renderer>();
-        inkMat = renderer.material;
+        inkComponents = GameObject.FindGameObjectsWithTag("Ink");
     }
 
 
@@ -152,7 +152,7 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
 
                 float alphaClipValue = Mathf.InverseLerp(0f,maxDistance, virtualDistance);
 
-                inkMat.SetFloat("_AlphaClipThreshold", alphaClipValue);
+                //inkMat.SetFloat("_AlphaClipThreshold", alphaClipValue);
                 // Debug.Log($"Distance: {distance}");
 
                 if(alphaClipValue > 0.7f) interactDone = true;

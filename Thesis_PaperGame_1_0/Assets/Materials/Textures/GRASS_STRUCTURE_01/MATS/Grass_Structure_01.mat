@@ -159,7 +159,7 @@ Material:
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _EdgeColor: {r: 0.77254903, g: 0.6293035, b: 0.40249804, a: 1}
+    - _EdgeColor: {r: 0.6839622, g: 0.47700435, b: 0.15808561, a: 1}
     - _Edge_Color: {r: 0.5424528, g: 0.43729278, b: 0.2635502, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _Movement_Direction: {r: 0, g: -0.2, b: 0, a: 0}
