@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.VFX;
 
 public class CleaningBrushInteraction : MonoBehaviour, IInteractable
 {
@@ -25,7 +26,12 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
 
     [Header("Ink Components:")]
     [Space(10)]
+    // Gets all of the meshes that need their materials accessed.
     [SerializeField] GameObject[] inkComponents;
+
+    [Header("Visual Feedback:")]
+    [Space(10)]
+    [SerializeField] VisualEffect interactHover;
 
     [Header("Cameras:")]
     [Space(10)]
@@ -47,8 +53,6 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
     [HideInInspector] private float virtualDistance = 0f;
     [HideInInspector] private float maxDistance;
     [SerializeField] float sensitivity = 0.5f;
-
-
     // -------------------------------------
 
     // Specific INK interaction outcomes using my interaction system as structure:
@@ -57,7 +61,7 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
     public void Start()
     {
         // Renderer.
-        Renderer renderer = GetComponent<Renderer>();
+        Renderer renderer = GetComponentInChildren<Renderer>();
         inkComponents = GameObject.FindGameObjectsWithTag("Ink");
     }
 
@@ -67,6 +71,8 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
     {
         // Ensures the input visual prompt is turned off upon interacting.
         interactPrompt.SetActive(false);
+        // Call VFX Graph event.
+        interactHover.SendEvent("OffHover");
 
         // Changes the game state.
         GameStateController.instance.ChangeState("MOUSE");
@@ -91,6 +97,9 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
     {
         if (!withinInteract)
         {
+            // Call VFX Graph event.
+            interactHover.SendEvent("OnHover");
+
             // Turns on the canvas component when the mouse hovers.
             interactPrompt.SetActive(true);
         }
@@ -100,6 +109,9 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
     // --- ON HOVER EXIT ---
     public void OnHoverExit()
     {
+        // Call VFX Graph event.
+        interactHover.SendEvent("OffHover");
+
         // Turns off canvas component when the mouse leaves.
         interactPrompt.SetActive(false);
     }
@@ -124,47 +136,52 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
             playerInput.actions.FindAction("Jump").Enable();
         }
 
-        // Counting Logic:
         if (withinInteract)
         {
-            if (Mouse.current.leftButton.wasPressedThisFrame)
-            {
-                holdingMouse = true;
-                Debug.Log("Holding Mouse");
-            }
-
-            if (Mouse.current.leftButton.wasReleasedThisFrame)
-            {
-                holdingMouse = false;
-                Debug.Log("Released Mouse");
-            }
-
-            if (holdingMouse && Mouse.current.leftButton.isPressed)
-            {
-                // NOTE: Sensitivity currently not really working.. will work on later;
-                Vector2 mouseDelta = Mouse.current.delta.ReadValue();
-
-                virtualDistance += mouseDelta.magnitude * sensitivity;
-
-                virtualDistance = Mathf.Max(0f, virtualDistance);
-
-                maxDistance = targetDistance > 0f ? targetDistance : Screen.width/3;
-
-                float alphaClipValue = Mathf.InverseLerp(0f,maxDistance, virtualDistance);
-
-                //inkMat.SetFloat("_AlphaClipThreshold", alphaClipValue);
-                // Debug.Log($"Distance: {distance}");
-
-                if(alphaClipValue > 0.7f) interactDone = true;
-            }
-
-            if (interactDone)
-            {
-                StartCoroutine(Wait());
-            }
+            VisualInteraction();
         }
     }
 
+
+
+    void VisualInteraction()
+    {
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            holdingMouse = true;
+            Debug.Log("Holding Mouse");
+        }
+
+        if (Mouse.current.leftButton.wasReleasedThisFrame)
+        {
+            holdingMouse = false;
+            Debug.Log("Released Mouse");
+        }
+
+        if (holdingMouse && Mouse.current.leftButton.isPressed)
+        {
+            // NOTE: Sensitivity currently not really working.. will work on later;
+            Vector2 mouseDelta = Mouse.current.delta.ReadValue();
+
+            virtualDistance += mouseDelta.magnitude * sensitivity;
+
+            virtualDistance = Mathf.Max(0f, virtualDistance);
+
+            maxDistance = targetDistance > 0f ? targetDistance : Screen.width / 3;
+
+            float alphaClipValue = Mathf.InverseLerp(0f, maxDistance, virtualDistance);
+
+            //inkMat.SetFloat("_AlphaClipThreshold", alphaClipValue);
+            // Debug.Log($"Distance: {distance}");
+
+            if (alphaClipValue > 0.7f) interactDone = true;
+        }
+
+        if (interactDone)
+        {
+            StartCoroutine(Wait());
+        }
+    }
 
     // --- WAIT --- 
     IEnumerator Wait()

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.VFX;
 
 public interface IInteractable
 {
@@ -25,19 +26,10 @@ public class InteractionSystem : MonoBehaviour
     // MOUSE INPUT
     [Header("Mouse Position Input Setup:")]
     [Space(10)]
-    [SerializeField] public Vector3 mousePos;
+    [HideInInspector] public Vector3 mousePos;
     [SerializeField] private Camera cameraRoot;
     [SerializeField] private LayerMask layerMask;
 
-    [Space(10)]
-    // VISUAL FEEDBACK
-    [Header("Visual Feedback:")]
-    [Space(10)]
-    // Temporary Visual Feedback for Interaction.
-    public Color hoverColor = Color.lightCoral;
-    private Color originalColor;
-    private Renderer renderer;
-    
     [Space(10)]
     // INTERFACE
     private IInteractable interactCurrent;
@@ -86,26 +78,15 @@ public class InteractionSystem : MonoBehaviour
                     interactCurrent = i;
                     // Currently hovering over an interactable object.
                     interactCurrent.OnHover();
-
-                    // Temporary visual feedback to indicate that the mouse is hovering.
-                    // This visual feedback will be changed in a future iteration to suit the art direction.
-                    renderer = hit.collider.GetComponent<Renderer>();
-                    if (renderer && !interactionTypeOne.withinInteract)
-                    {
-                        originalColor = renderer.material.color;
-                        renderer.material.color = hoverColor;
-                    }
                 }
                 
                 // While hovering, if the player inputs interaction (LeftClick or "E" key)->
                 if (playerCharacterController.attemptInteraction && !hasInteracted)
                 {
-                    // Removes the hover color.
-                    if (renderer) renderer.material.color = originalColor;
-
                     // <- Calls interact
                     interactCurrent.Interact();
                     hasInteracted = true;
+
                     // Resetting the bool quicker here.
                     playerCharacterController.attemptInteraction = false;
                 }
@@ -128,10 +109,7 @@ public class InteractionSystem : MonoBehaviour
             // If the mouse stops hovering over an interactable->
             interactCurrent?.OnHoverExit();
             // <-removes the visual feedback that the mouse is over an interactable object.
-            if (renderer) renderer.material.color = originalColor;
             interactCurrent = null;
-            renderer = null;
-
             hasInteracted = false;
         }
         
