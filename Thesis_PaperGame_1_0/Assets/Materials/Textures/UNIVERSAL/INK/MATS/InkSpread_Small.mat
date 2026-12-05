@@ -90,7 +90,7 @@ Material:
     m_Floats:
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 1
-    - _AlphaClipThreshold: 0.3
+    - _AlphaClipThreshold: 0.35
     - _AlphaToMask: 0
     - _Alpha_Clip_Threshold: 0.2
     - _Blend: 0
@@ -145,11 +145,11 @@ Material:
     - _ZWrite: 0
     - _ZWriteControl: 0
     m_Colors:
-    - _BaseColor: {r: 0.06652725, g: 0.06920575, b: 0.10849059, a: 1}
+    - _BaseColor: {r: 0.12958345, g: 0.1369685, b: 0.24528295, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _NoiseSpeed: {r: 0.2, g: 0.2, b: 0, a: 0}
-    - _RippleColor: {r: 0.15212777, g: 0.15076542, b: 0.26415098, a: 1}
+    - _RippleColor: {r: 0.09962832, g: 0.07734625, b: 0.12146226, a: 1}
     - _Ripple_Color: {r: 0.2356183, g: 0.4674529, b: 0.6937652, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []

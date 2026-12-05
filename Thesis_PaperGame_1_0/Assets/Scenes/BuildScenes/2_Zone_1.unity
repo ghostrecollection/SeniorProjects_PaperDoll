@@ -2861,7 +2861,14 @@ MonoBehaviour:
   interactionSystem: {fileID: 1608752686}
   interactPrompt: {fileID: 865539066}
   cleaningScreen: {fileID: 2138563750}
-  inkMat: {fileID: 2100000, guid: ed9aa12c340196d49a85b2f6d5a2f4ee, type: 2}
+  speed: 8
+  distFromCamera: 5
+  effect: {fileID: 0}
+  inkMaterials: []
+  inkRenderers: []
+  inkBaseRenderers: []
+  interactHover: {fileID: 0}
+  mouseScrub: {fileID: 0}
   interactCam: {fileID: 1201481612}
   interactPriorityNum: 20
   withinInteract: 0
@@ -44615,7 +44622,7 @@ MonoBehaviour:
   layerMask:
     serializedVersion: 2
     m_Bits: 448
-  hoverColor: {r: 1, g: 0.9668256, b: 0.8066038, a: 1}
+  VFXClick: {fileID: 0}
 --- !u!4 &1608752687
 Transform:
   m_ObjectHideFlags: 0

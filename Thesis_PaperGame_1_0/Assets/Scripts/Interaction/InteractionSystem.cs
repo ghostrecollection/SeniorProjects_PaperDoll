@@ -29,6 +29,7 @@ public class InteractionSystem : MonoBehaviour
     [HideInInspector] public Vector3 mousePos;
     [SerializeField] private Camera cameraRoot;
     [SerializeField] private LayerMask layerMask;
+    [SerializeField] VisualEffect VFXClick;
 
     [Space(10)]
     // INTERFACE
@@ -51,6 +52,12 @@ public class InteractionSystem : MonoBehaviour
     {
         // Calls Mouse Input interaction.
         CastInteraction();
+
+
+        // TO FIGURE OUT: This part I need to trigger when the player is clicking around but maintain
+        // the position it is clicked at. As well I need it to not trigger when holding mouse.
+        // I think I will move this to trigger when I implement the point&click with navmesh.
+        //if (playerCharacterController.attemptInteraction) VFXClick.SendEvent("OnClick");
     }
 
 

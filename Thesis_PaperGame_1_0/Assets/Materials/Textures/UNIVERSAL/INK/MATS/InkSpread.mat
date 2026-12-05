@@ -90,7 +90,7 @@ Material:
     m_Floats:
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 1
-    - _AlphaClipThreshold: 0.3
+    - _AlphaClipThreshold: 0.35
     - _AlphaToMask: 0
     - _Alpha_Clip_Threshold: 0.2
     - _Blend: 0

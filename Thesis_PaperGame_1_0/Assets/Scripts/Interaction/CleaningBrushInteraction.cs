@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using Unity.Cinemachine;
 using UnityEditor;
 using UnityEngine;
@@ -23,15 +24,22 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
     // INPUT VISUAL PROMPT
     [SerializeField] GameObject interactPrompt;
     [SerializeField] GameObject cleaningScreen;
+    // MOUSE VISUALS
+    public float speed = 8.0f;
+    public float distFromCamera = 5.0f;
+    public GameObject effect;
 
     [Header("Ink Components:")]
     [Space(10)]
-    // Gets all of the meshes that need their materials accessed.
-    [SerializeField] GameObject[] inkComponents;
+    // Gets all of the components materials.
+    [SerializeField] Material[] inkMaterials;
+    [SerializeField] Renderer[] inkRenderers;
+    [SerializeField] Renderer[] inkBaseRenderers;
 
     [Header("Visual Feedback:")]
     [Space(10)]
     [SerializeField] VisualEffect interactHover;
+    [SerializeField] VisualEffect mouseScrub;
 
     [Header("Cameras:")]
     [Space(10)]
@@ -56,15 +64,6 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
     // -------------------------------------
 
     // Specific INK interaction outcomes using my interaction system as structure:
-
-    // --- START ---
-    public void Start()
-    {
-        // Renderer.
-        Renderer renderer = GetComponentInChildren<Renderer>();
-        inkComponents = GameObject.FindGameObjectsWithTag("Ink");
-    }
-
 
     // --- INTERACT ---
     public void Interact()
@@ -139,11 +138,20 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
         if (withinInteract)
         {
             VisualInteraction();
+
+            if (holdingMouse)
+            {
+                mouseScrub.SendEvent("MouseScrub");
+            }
+            else
+            {
+                mouseScrub.SendEvent("StopScrub");
+            }
         }
     }
 
 
-
+    // --- VISUAL INTERACTION ---
     void VisualInteraction()
     {
         if (Mouse.current.leftButton.wasPressedThisFrame)
@@ -155,6 +163,7 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
         if (Mouse.current.leftButton.wasReleasedThisFrame)
         {
             holdingMouse = false;
+            mouseScrub.SendEvent("StopScrub");
             Debug.Log("Released Mouse");
         }
 
@@ -164,21 +173,35 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
             Vector2 mouseDelta = Mouse.current.delta.ReadValue();
 
             virtualDistance += mouseDelta.magnitude * sensitivity;
-
             virtualDistance = Mathf.Max(0f, virtualDistance);
 
             maxDistance = targetDistance > 0f ? targetDistance : Screen.width / 3;
 
             float alphaClipValue = Mathf.InverseLerp(0f, maxDistance, virtualDistance);
 
-            //inkMat.SetFloat("_AlphaClipThreshold", alphaClipValue);
-            // Debug.Log($"Distance: {distance}");
+            foreach (Renderer inkRend in inkRenderers)
+            {
+                inkMaterials[0] = inkRend.material;
+                inkMaterials[0].SetFloat("_AlphaClipThreshold", alphaClipValue + 0.165f);
+            }
+            foreach (Renderer inkTopRend in inkBaseRenderers)
+            {
+                inkMaterials[1] = inkTopRend.material;
+                inkMaterials[1].SetFloat("_AlphaClipThreshold", alphaClipValue);
+            }
 
             if (alphaClipValue > 0.7f) interactDone = true;
+
+            // MOUSE SCRUBBING VISUALS:
+            Vector3 mousePosition = Mouse.current.position.ReadValue();
+            mousePosition.z = distFromCamera;
+            Vector3 mouseScreenToWorld = Camera.main.ScreenToWorldPoint(mousePosition);
+            effect.transform.position = mouseScreenToWorld;
         }
 
         if (interactDone)
         {
+            holdingMouse = false;
             StartCoroutine(Wait());
         }
     }
