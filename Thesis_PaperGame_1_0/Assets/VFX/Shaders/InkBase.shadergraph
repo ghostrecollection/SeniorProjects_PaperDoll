@@ -6021,7 +6021,7 @@
     "m_ObjectId": "9fae343d1cf944719208dd131481588d",
     "m_Title": "Twirl Noise Speed",
     "m_Position": {
-        "x": -5356.49951171875,
+        "x": -5356.5,
         "y": -20.0
     }
 }
@@ -6440,8 +6440,8 @@
     "m_ObjectId": "ad3eeeb6ff894d4d82ffe17493f8c078",
     "m_Title": "Radiate Noise Speed",
     "m_Position": {
-        "x": -4257.49951171875,
-        "y": -606.9998779296875
+        "x": -4257.5,
+        "y": -607.0
     }
 }
 
