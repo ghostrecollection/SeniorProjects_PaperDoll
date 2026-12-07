@@ -1557,7 +1557,7 @@
     "m_Title": "Clipping Variation Time",
     "m_Position": {
         "x": -2907.5,
-        "y": 289.0
+        "y": 288.9999084472656
     }
 }
 
@@ -2381,8 +2381,8 @@
     "m_ObjectId": "3ce51aa14e0f4a3193187341b99038ae",
     "m_Title": "Twirl Rotation Time",
     "m_Position": {
-        "x": -4036.0,
-        "y": -762.5
+        "x": -4035.999755859375,
+        "y": -762.4999389648438
     }
 }
 
@@ -3992,8 +3992,8 @@
     "m_ObjectId": "7f02e7886823436da1186ab89f694446",
     "m_Title": "Layered Ripple Time",
     "m_Position": {
-        "x": -3851.5,
-        "y": -1224.5
+        "x": -3851.499755859375,
+        "y": -1224.4998779296875
     }
 }
 
@@ -5496,8 +5496,8 @@
     "m_ObjectId": "b76248200e3f4a99b332a31cb0c28e26",
     "m_Title": "Ripple Time",
     "m_Position": {
-        "x": -3547.0,
-        "y": -299.5
+        "x": -3546.999755859375,
+        "y": -299.5000305175781
     }
 }
 
@@ -6164,7 +6164,7 @@
     "m_Hidden": false,
     "m_PerRendererData": false,
     "m_customAttributes": [],
-    "m_Value": -31.190000534057617,
+    "m_Value": -30.0,
     "m_FloatType": 0,
     "m_LiteralFloatMode": false,
     "m_RangeValues": {
