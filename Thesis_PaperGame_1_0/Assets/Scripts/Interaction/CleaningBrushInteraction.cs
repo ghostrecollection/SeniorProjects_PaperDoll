@@ -33,6 +33,7 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
     [Space(10)]
     // Gets all of the components materials.
     [SerializeField] Material[] inkMaterials;
+    [SerializeField] Renderer[] inkSpreadRenderers;
     [SerializeField] Renderer[] inkRenderers;
     [SerializeField] Renderer[] inkBaseRenderers;
 
@@ -40,6 +41,7 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
     [Space(10)]
     [SerializeField] VisualEffect interactHover;
     [SerializeField] VisualEffect mouseScrub;
+    [SerializeField] VisualEffect inkSplash;
 
     [Header("Cameras:")]
     [Space(10)]
@@ -179,6 +181,7 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
 
             float alphaClipValue = Mathf.InverseLerp(0f, maxDistance, virtualDistance);
 
+
             foreach (Renderer inkRend in inkRenderers)
             {
                 inkMaterials[0] = inkRend.material;
@@ -189,8 +192,15 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
                 inkMaterials[1] = inkTopRend.material;
                 inkMaterials[1].SetFloat("_AlphaClipThreshold", alphaClipValue);
             }
+            foreach (Renderer inkSpreadRend in inkSpreadRenderers)
+            {
+                inkMaterials[2] = inkSpreadRend.material;
+                inkMaterials[2].SetFloat("_MaskSpread", alphaClipValue + 0.2f);
+            }
+            
 
-            if (alphaClipValue > 0.7f) interactDone = true;
+            if (alphaClipValue > 0.4f) inkSplash.SendEvent("InkFinished");
+            if (alphaClipValue > 0.775f) interactDone = true;
 
             // MOUSE SCRUBBING VISUALS:
             Vector3 mousePosition = Mouse.current.position.ReadValue();
@@ -235,4 +245,5 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
             gameObject.SetActive(false);
         }
     }
+
 }

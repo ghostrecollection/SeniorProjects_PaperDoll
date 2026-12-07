@@ -115,8 +115,8 @@ Material:
     - _Layer_Ripple_Speed: 0.08
     - _LayeredSpeed: 0.05
     - _Layered_Speed: 0.1
-    - _MaskSpread: 0.1
-    - _MaskStrength: -30
+    - _MaskSpread: 0.05
+    - _MaskStrength: -20
     - _Metallic: 0
     - _NoiseIntensity: 2
     - _NoiseScale: 20
