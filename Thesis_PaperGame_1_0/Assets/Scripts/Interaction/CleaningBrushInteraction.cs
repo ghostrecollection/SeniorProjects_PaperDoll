@@ -27,7 +27,7 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
     // MOUSE VISUALS
     public float speed = 8.0f;
     public float distFromCamera = 5.0f;
-    public GameObject effect;
+    public GameObject mouseVisual;
 
     [Header("Ink Components:")]
     [Space(10)]
@@ -40,7 +40,6 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
     [Header("Visual Feedback:")]
     [Space(10)]
     [SerializeField] VisualEffect interactHover;
-    [SerializeField] VisualEffect mouseScrub;
     [SerializeField] VisualEffect inkSplash;
 
     [Header("Cameras:")]
@@ -143,11 +142,11 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
 
             if (holdingMouse)
             {
-                mouseScrub.SendEvent("MouseScrub");
+                mouseVisual.SetActive(true);
             }
             else
             {
-                mouseScrub.SendEvent("StopScrub");
+                mouseVisual.SetActive(false);
             }
         }
     }
@@ -165,7 +164,7 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
         if (Mouse.current.leftButton.wasReleasedThisFrame)
         {
             holdingMouse = false;
-            mouseScrub.SendEvent("StopScrub");
+            mouseVisual.SetActive(false);
             Debug.Log("Released Mouse");
         }
 
@@ -206,7 +205,8 @@ public class CleaningBrushInteraction : MonoBehaviour, IInteractable
             Vector3 mousePosition = Mouse.current.position.ReadValue();
             mousePosition.z = distFromCamera;
             Vector3 mouseScreenToWorld = Camera.main.ScreenToWorldPoint(mousePosition);
-            effect.transform.position = mouseScreenToWorld;
+            mouseVisual.transform.position = mouseScreenToWorld;
+
         }
 
         if (interactDone)
